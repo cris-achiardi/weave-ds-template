@@ -1,0 +1,11 @@
+# Workflow actions are pinned to commit SHAs, which never move on their own. This is what moves
+# them: a weekly pull request that updates each SHA and its version comment, gated by CI.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ['*']

@@ -44,6 +44,13 @@ data-attribute prefix together. It runs once per project, which means in normal 
 exercised again — exactly the shape of thing that rots silently. This job is the only reason it
 stays correct.
 
+## Actions are pinned to commits
+
+Every `uses:` names a full commit SHA with its version in a trailing comment. A tag such as `v7` can
+be moved upstream, and the moved code would run here with no change in this repo; a SHA cannot.
+[`dependabot.yml`](../dependabot.yml) opens a weekly pull request that updates the SHA and the comment
+together. When you add an action, pin it the same way.
+
 ## Why gates live here and not only in `pnpm verify`
 
 **A contract whose breach produces no build error has to be gated in CI, or it is enforced on
